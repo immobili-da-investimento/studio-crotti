@@ -1,0 +1,13 @@
+// Plus: i sei cassetti che si aprono e si chiudono, dal filmato originale del progetto. [secondo in cui comincia, italiano, inglese]
+const CASSETTI=[[0,'Telecomando','Remote control'],[7.167,'Memoria esterna','External memory'],[14.167,'Lettore CD','CD player'],[20,'Musicassetta','Cassette'],[24.083,'Schede di memoria','Memory cards'],[27.875,'Giradischi','Turntable']];
+const cassetti=()=>capitoli('plus-cassetti',CASSETTI,L==='it'?'Plus, i cassetti si aprono e si chiudono':'Plus, the drawers open and close');
+// Un filmato con i nomi dei passaggi sotto: scorre da solo, toccando un nome si va li'. [secondo, italiano, inglese, frase it, frase en]
+const capitoli=(file,C,alt,a43)=>{const j=L==='it'?1:2,s=innerWidth*devicePixelRatio>1250?'':'-m';
+ return `<section class="cvv${a43?" lat":C[0][3]?" vla vlc":""}" data-k='${JSON.stringify(C.map(c=>c[0]))}'><video class="kv${a43?" k43":""}" muted loop playsinline preload="metadata" poster="video/${file}.jpg?v=1cfc88" width="${a43?940:1920}" height="${a43?1244:1080}" aria-label="${alt}"><source src="video/${file}${s}.mp4?v=1cfc88" type="video/mp4"></video><div class="cvb">${C.map((c,k)=>`<button type="button" aria-pressed="${!k}">${c[j]}</button>`).join('')}</div>${C[0][3]?`<div class="scf">${C.map((c,k)=>`<p${k?'':' class="on"'}>${c[j+2]}</p>`).join('')}</div>`:''}</section>`};
+const SOLO=[[0,'La struttura','The structure'],[3.2,'Le lampade','The lamps'],[8.4,'Le vasche','The trays'],[15.2,'I pannelli','The panels'],[20.2,'Pronto','Ready'],[24.2,'Il raccolto','The harvest']];
+const INCASSO=[[0,'Il modulo','The unit'],[3.4,'L’anta e il top','Door and worktop'],[7.6,'La lampada','The lamp'],[11.6,'Le vasche','The trays'],[16.6,'La corrente','Power'],[19.2,'L’impianto','The system'],[22.2,'Il raccolto','The harvest']];
+const cassAvvia=R=>R.querySelectorAll('[data-k]').forEach(s=>{const v=s.querySelector('video'),B=[...s.querySelectorAll('button')],fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;const T=[...s.querySelectorAll('.scf p')],Z=JSON.parse(s.dataset.k);let k=0,fine=0;
+ const segna=n=>{k=n;B.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));T.forEach((b,j)=>b.classList.toggle('on',j===n))},dove=()=>{let n=0;Z.forEach((c,j)=>{if(v.currentTime>=c-.02)n=j});return n};
+ const apri=n=>{segna(n);v.currentTime=Z[n]+.01;fine=fermo?(Z[n+1]||v.duration||37.2)-.08:0;v.play().catch(()=>{})};
+ v.addEventListener('timeupdate',()=>{if(v.seeking)return;if(fine&&v.currentTime>=fine){fine=0;v.pause();return}const n=dove();if(n!==k)segna(n)});
+ B.forEach((b,n)=>b.addEventListener('click',()=>apri(n)));v.addEventListener('click',()=>apri((k+1)%B.length));if(!fermo)suona(v)});

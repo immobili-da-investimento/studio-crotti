@@ -1,0 +1,7 @@
+// Sit-Stand: la scrivania sale e scende, singola o doppia. Dal modello 3D del progetto.
+const scrivania=()=>{const s=innerWidth*devicePixelRatio>1000?'':'-m',N=L==='it'?['Singola','Doppia','da seduti','in piedi']:['Single','Double','sitting','standing'];
+ return `<section class="cvv vla" data-ss><div class="ssq">${['singola','doppia'].map((n,k)=>`<video class="kv${k?'':' on'}" muted loop playsinline preload="${k?'none':'metadata'}" poster="video/sit-stand-${n}.jpg?v=1cfc88" width="1440" height="904" aria-label="Sit-Stand, ${N[k]}"><source src="video/sit-stand-${n}${s}.mp4?v=1cfc88" type="video/mp4"></video>`).join('')}</div><div class="cvb">${[0,1].map(k=>`<button type="button" aria-pressed="${!k}">${N[k]}</button>`).join('')}</div></section>`};
+const scrivAvvia=R=>R.querySelectorAll('[data-ss]').forEach(s=>{const V=[...s.querySelectorAll('video')],B=[...s.querySelectorAll('button')],fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const va=n=>{B.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));V.forEach((v,j)=>{v.classList.toggle('on',j===n);if(j===n){v.currentTime=0;if(fermo)v.loop=false;v.play().catch(()=>{})}else v.pause()})};
+ B.forEach((b,n)=>b.addEventListener('click',()=>va(n)));V.forEach(v=>v.addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause()));
+ if(!fermo)new IntersectionObserver((e,o)=>{const v=V.find(v=>v.classList.contains('on'));if(!s.isConnected)return o.disconnect();e[e.length-1].isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.3}).observe(s.querySelector('.ssq'))});
